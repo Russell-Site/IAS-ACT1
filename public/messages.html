@@ -81,6 +81,13 @@
                             <div class="msg-content">${msg.content}</div>
                         </div>
                     `;
+                    
+                    //3. fix code: with textContent, no matter what the user types — it's treated as plain text only, so it won't be interpreted as HTML and the malicious script won't execute.
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'msg-content';
+                    contentDiv.textContent = msg.content; // textContent is immune to XSS
+                    div.appendChild(contentDiv);
+
                     list.appendChild(div);
                 });
             } catch (error) {

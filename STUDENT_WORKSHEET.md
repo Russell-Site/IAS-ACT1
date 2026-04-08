@@ -113,7 +113,7 @@ db.query(query, [username], async (err, results) => {
 
 ---
 
-## 6. Insecure Direct Object Reference (IDOR)
+## 6. Insecure Direct Object Reference (IDOR) 
 **Where**: `GET /api/profile?id=` (My Portal)
 
 ### How to Exploit
